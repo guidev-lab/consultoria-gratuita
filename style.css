@@ -45,7 +45,6 @@ label{display:grid;gap:4px;font-size:.86rem;font-weight:700;min-width:0}
 input,select,textarea{width:100%;min-width:0;background:#f6faff;border:1px solid #9bb3cb;border-radius:9px;color:var(--navy);padding:8px 10px;min-height:42px}
 .full{width:100%;grid-column:1/-1}
 fieldset .button{margin-top:14px}
-#objetivos label+label{margin-top:14px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .back{background:#bfd4e7;color:var(--navy)}
 .notice{font-size:.81rem;margin-top:11px;color:#324c65}
@@ -253,3 +252,18 @@ html{scroll-padding-top:calc(var(--site-header-height,132px) + 8px)}
   .home-premium .btn{padding:10px 14px!important;min-width:0}
   .home-cta-logo{width:48px}
 }
+
+.lead-required{font-size:.85rem;margin:0 0 14px}
+.lead-question{margin-block:16px}
+.lead-question legend{font-size:.9rem;line-height:1.45}
+.lead-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lead-options label{
+  display:flex;align-items:flex-start;gap:8px;padding:9px 10px;
+  border:1px solid #d5dee8;border-radius:12px;background:#f7fafc;cursor:pointer
+}
+.lead-options label:has(input:checked){border-color:var(--vylo-blue);background:#eef5ff}
+.lead-options input{
+  width:16px;height:16px;min-height:0;flex:none;margin:2px 0 0;
+  accent-color:var(--vylo-blue)
+}
+@media(max-width:420px){.lead-options{grid-template-columns:1fr}}

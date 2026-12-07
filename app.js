@@ -1,6 +1,9 @@
 const form = document.querySelector('#lead');
 const business = document.querySelector('#negocio');
 const goals = document.querySelector('#objetivos');
+const selling = document.querySelector('#vende-online');
+const starting = document.querySelector('#ainda-nao-vende');
+const channels = [...selling.querySelectorAll('[name="canais"]')];
 const step = document.querySelector('#etapa');
 const progress = document.querySelector('progress');
 const aviso = document.querySelector('#aviso');
@@ -14,13 +17,24 @@ let idEnvio;
 function showStep(number) {
   const isFirstStep = number === 1;
   business.hidden = business.disabled = !isFirstStep;
-  goals.hidden = goals.disabled = isFirstStep;
+  goals.hidden = isFirstStep;
+  const activeBranch = form.elements.vende.value === 'Sim' ? selling : starting;
+  for (const branch of [selling, starting]) {
+    branch.hidden = branch.disabled = isFirstStep || branch !== activeBranch;
+  }
+  validateChannels();
   step.textContent = `Etapa ${number} de 2`;
   progress.value = number;
-  (isFirstStep ? business.querySelector('input') : goals.querySelector('legend')).focus();
+  (isFirstStep ? business.querySelector('input') : activeBranch.querySelector('legend')).focus();
 }
 
-goals.disabled = true;
+function validateChannels() {
+  channels[0].setCustomValidity(selling.disabled || channels.some(channel => channel.checked)
+    ? ''
+    : 'Selecione pelo menos um canal de venda.');
+}
+
+selling.addEventListener('change', validateChannels);
 document.querySelector('#continuar').addEventListener('click', () => {
   if (form.reportValidity()) showStep(2);
 });
@@ -38,9 +52,21 @@ form.addEventListener('submit', async event => {
     aviso.textContent = 'Confira o nome e o WhatsApp com DDD.';
     return;
   }
-  const dados = Object.fromEntries(Object.values(form.elements)
-    .filter(campo => campo.name)
-    .map(campo => [campo.name, campo.value.trim()]));
+  const answers = new FormData(form);
+  const dados = Object.fromEntries(
+    ['nome', 'empresa', 'email', 'whatsapp', 'site', 'rede_social', 'vende']
+      .map(name => [name, form.elements[name].value.trim()])
+  );
+  const selectedChannels = answers.getAll('canais');
+  dados.vende_no_mercado_livre = selectedChannels.includes('Mercado Livre') ? 'Sim' : 'Não';
+  const selectedBranch = selling.disabled ? starting : selling;
+  const responses = [...selectedBranch.querySelectorAll('.lead-question')].flatMap(question => {
+    const field = question.querySelector('input, textarea');
+    const title = question.querySelector('legend')?.textContent ?? field.labels[0].textContent;
+    const values = answers.getAll(field.name).map(value => value.trim()).filter(Boolean);
+    return values.length ? [`${title.trim().replace(/ \*$/, '')} ${values.join(', ')}`] : [];
+  });
+  dados.objetivo = responses.join('\n');
   idEnvio ??= crypto.randomUUID();
   dados.id_envio = idEnvio;
   dados.origem = 'LP Consultoria gratuita';
@@ -62,7 +88,7 @@ form.addEventListener('submit', async event => {
     concluido = true;
     form.reset();
     business.hidden = business.disabled = true;
-    goals.hidden = goals.disabled = true;
+    goals.hidden = selling.disabled = starting.disabled = true;
     aviso.textContent = 'Solicitação recebida! A equipe Vylo vai entrar em contato pelo WhatsApp.';
   } catch {
     aviso.textContent = 'Não foi possível confirmar o envio. Tente novamente em instantes.';

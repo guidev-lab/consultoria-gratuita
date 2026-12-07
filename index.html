@@ -62,6 +62,7 @@
           <form id="lead" method="post">
             <fieldset id="negocio">
               <legend>Sobre seu negócio</legend>
+              <p class="lead-required">Os campos com * são obrigatórios.</p>
               <div class="fields">
                 <label>Nome do responsável *<input required name="nome" autocomplete="name"></label>
                 <label>Empresa ou marca<input name="empresa" autocomplete="organization"></label>
@@ -69,16 +70,89 @@
                 <label>WhatsApp com DDD *<input required type="tel" name="whatsapp" autocomplete="tel"></label>
                 <label>Site ou loja online<input name="site"></label>
                 <label>Instagram ou outra rede social<input name="rede_social"></label>
-                <label class="full">Seu negócio já vende pela internet? *<select name="vende" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select></label>
               </div>
-              <button type="button" class="button yellow full" id="continuar">Continuar →</button>
+              <fieldset class="lead-question">
+                <legend>Seu negócio já vende pela internet? *</legend>
+                <div class="lead-options">
+                  <label><input type="radio" name="vende" value="Sim" required> Sim</label>
+                  <label><input type="radio" name="vende" value="Não"> Não</label>
+                </div>
+              </fieldset>
+              <button type="button" class="button yellow full" id="continuar">Avançar</button>
             </fieldset>
-            <fieldset id="objetivos" hidden>
-              <legend tabindex="-1">Seu momento no Mercado Livre</legend>
-              <label>Você já vende no Mercado Livre? *<select name="vende_no_mercado_livre" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select></label>
-              <label>Com o que você precisa de ajuda?<textarea name="objetivo" rows="4"></textarea></label>
-              <div class="actions"><button type="button" class="button back" id="voltar">Voltar</button><button type="button" class="button yellow" id="enviar">Enviar solicitação</button></div>
-            </fieldset>
+            <div id="objetivos" hidden>
+              <fieldset id="vende-online" hidden disabled>
+                <legend tabindex="-1">Já vende online</legend>
+              <fieldset class="lead-question">
+                <legend>Em quais canais seu negócio vende hoje? *</legend>
+                <div class="lead-options">
+                  <label><input type="checkbox" name="canais" value="Site ou loja virtual própria"> Site ou loja virtual própria</label>
+                  <label><input type="checkbox" name="canais" value="Instagram"> Instagram</label>
+                  <label><input type="checkbox" name="canais" value="WhatsApp"> WhatsApp</label>
+                  <label><input type="checkbox" name="canais" value="Facebook"> Facebook</label>
+                  <label><input type="checkbox" name="canais" value="Mercado Livre"> Mercado Livre</label>
+                  <label><input type="checkbox" name="canais" value="Shopee"> Shopee</label>
+                  <label><input type="checkbox" name="canais" value="Amazon"> Amazon</label>
+                  <label><input type="checkbox" name="canais" value="Magalu"> Magalu</label>
+                  <label><input type="checkbox" name="canais" value="TikTok Shop"> TikTok Shop</label>
+                  <label><input type="checkbox" name="canais" value="Outro"> Outro</label>
+                </div>
+              </fieldset>
+              <fieldset class="lead-question">
+                <legend>Qual é o faturamento mensal médio das suas vendas digitais? *</legend>
+                <div class="lead-options">
+                  <label><input type="radio" name="faturamento" value="Até R$ 10 mil" required> Até R$ 10 mil</label>
+                  <label><input type="radio" name="faturamento" value="Acima de R$ 10 mil até R$ 30 mil"> Acima de R$ 10 mil até R$ 30 mil</label>
+                  <label><input type="radio" name="faturamento" value="Acima de R$ 30 mil até R$ 100 mil"> Acima de R$ 30 mil até R$ 100 mil</label>
+                  <label><input type="radio" name="faturamento" value="Acima de R$ 100 mil até R$ 500 mil"> Acima de R$ 100 mil até R$ 500 mil</label>
+                  <label><input type="radio" name="faturamento" value="Acima de R$ 500 mil"> Acima de R$ 500 mil</label>
+                  <label><input type="radio" name="faturamento" value="Prefiro não informar"> Prefiro não informar</label>
+                </div>
+              </fieldset>
+                <label class="lead-question">Quais são seus produtos mais vendidos hoje? Liste até cinco. *<textarea name="produtos_mais_vendidos" rows="4" required></textarea></label>
+              <fieldset class="lead-question">
+                <legend>Qual é sua prioridade para as vendas online hoje?</legend>
+                <div class="lead-options">
+                  <label><input type="radio" name="prioridade" value="Melhorar meus anúncios"> Melhorar meus anúncios</label>
+                  <label><input type="radio" name="prioridade" value="Aumentar as vendas"> Aumentar as vendas</label>
+                  <label><input type="radio" name="prioridade" value="Organizar a operação e os envios"> Organizar a operação e os envios</label>
+                  <label><input type="radio" name="prioridade" value="Começar a vender em marketplaces"> Começar a vender em marketplaces</label>
+                  <label><input type="radio" name="prioridade" value="Expandir para novos canais"> Expandir para novos canais</label>
+                  <label><input type="radio" name="prioridade" value="Outra"> Outra</label>
+                </div>
+              </fieldset>
+              </fieldset>
+              <fieldset id="ainda-nao-vende" hidden disabled>
+                <legend tabindex="-1">Ainda não vende online</legend>
+                <label class="lead-question">Quais produtos pretende vender em marketplaces?<input name="produtos_pretendidos"></label>
+              <fieldset class="lead-question">
+                <legend>Em que etapa você está hoje? *</legend>
+                <div class="lead-options">
+                  <label><input type="radio" name="etapa_negocio" value="Já tenho produto para vender" required> Já tenho produto para vender</label>
+                  <label><input type="radio" name="etapa_negocio" value="Tenho uma ideia de produto"> Tenho uma ideia de produto</label>
+                  <label><input type="radio" name="etapa_negocio" value="Ainda estou escolhendo o que vender"> Ainda estou escolhendo o que vender</label>
+                </div>
+              </fieldset>
+              <fieldset class="lead-question">
+                <legend>O que você busca neste momento? *</legend>
+                <div class="lead-options">
+                  <label><input type="radio" name="busca" value="Quero começar a vender" required> Quero começar a vender</label>
+                  <label><input type="radio" name="busca" value="Quero entender como funciona antes de começar"> Quero entender como funciona antes de começar</label>
+                  <label><input type="radio" name="busca" value="Ainda estou avaliando se faz sentido para mim"> Ainda estou avaliando se faz sentido para mim</label>
+                </div>
+              </fieldset>
+              <fieldset class="lead-question">
+                <legend>Quando pretende começar a vender?</legend>
+                <div class="lead-options">
+                  <label><input type="radio" name="prazo" value="Nos próximos 30 dias"> Nos próximos 30 dias</label>
+                  <label><input type="radio" name="prazo" value="Entre 31 e 90 dias"> Entre 31 e 90 dias</label>
+                  <label><input type="radio" name="prazo" value="Daqui a mais de 90 dias"> Daqui a mais de 90 dias</label>
+                  <label><input type="radio" name="prazo" value="Ainda não tenho prazo definido"> Ainda não tenho prazo definido</label>
+                </div>
+              </fieldset>
+              </fieldset>
+              <div class="actions"><button type="button" class="button back" id="voltar">Voltar</button><button type="button" class="button yellow" id="enviar">Enviar</button></div>
+            </div>
             <p class="notice" id="aviso" role="status"></p>
           </form>
         </div>
