@@ -80,7 +80,8 @@
               </fieldset>
               <button type="button" class="button yellow full" id="continuar">Avançar</button>
             </fieldset>
-            <div id="objetivos" hidden>
+            <dialog id="objetivos" class="lead-dialog" aria-labelledby="etapa-objetivos">
+              <div class="home-progress"><span id="etapa-objetivos">Etapa 2 de 2</span><progress max="2" value="2" aria-labelledby="etapa-objetivos"></progress></div>
               <fieldset id="vende-online" hidden disabled>
                 <legend tabindex="-1">Já vende online</legend>
               <fieldset class="lead-question">
@@ -152,8 +153,9 @@
               </fieldset>
               </fieldset>
               <div class="actions"><button type="button" class="button back" id="voltar">Voltar</button><button type="button" class="button yellow" id="enviar">Enviar</button></div>
-            </div>
-            <p class="notice" id="aviso" role="status"></p>
+              <p class="notice" id="aviso-etapa-2" role="status"></p>
+            </dialog>
+            <p class="notice" id="aviso" role="status" tabindex="-1"></p>
           </form>
         </div>
       </div>

@@ -5,8 +5,8 @@ const selling = document.querySelector('#vende-online');
 const starting = document.querySelector('#ainda-nao-vende');
 const channels = [...selling.querySelectorAll('[name="canais"]')];
 const step = document.querySelector('#etapa');
-const progress = document.querySelector('progress');
 const aviso = document.querySelector('#aviso');
+const modalStatus = document.querySelector('#aviso-etapa-2');
 const enviar = document.querySelector('#enviar');
 const voltar = document.querySelector('#voltar');
 const endpoint = 'https://script.google.com/macros/s/AKfycbx0eNTHDfdDY9E5iAmtT6ph4ONPJ8jPdDzxPVmk9VDMvoDYORo20gQVwtKd9v3Qxjtj/exec';
@@ -16,16 +16,22 @@ let idEnvio;
 
 function showStep(number) {
   const isFirstStep = number === 1;
-  business.hidden = business.disabled = !isFirstStep;
-  goals.hidden = isFirstStep;
+  business.disabled = !isFirstStep;
   const activeBranch = form.elements.vende.value === 'Sim' ? selling : starting;
   for (const branch of [selling, starting]) {
     branch.hidden = branch.disabled = isFirstStep || branch !== activeBranch;
   }
   validateChannels();
-  step.textContent = `Etapa ${number} de 2`;
-  progress.value = number;
-  (isFirstStep ? business.querySelector('input') : activeBranch.querySelector('legend')).focus();
+  modalStatus.textContent = '';
+  if (isFirstStep) {
+    goals.close();
+    document.querySelector('#continuar').focus();
+  } else {
+    aviso.textContent = '';
+    goals.showModal();
+    goals.scrollTop = 0;
+    activeBranch.querySelector('legend').focus({ preventScroll: true });
+  }
 }
 
 function validateChannels() {
@@ -38,14 +44,18 @@ selling.addEventListener('change', validateChannels);
 document.querySelector('#continuar').addEventListener('click', () => {
   if (form.reportValidity()) showStep(2);
 });
-document.querySelector('#voltar').addEventListener('click', () => showStep(1));
+voltar.addEventListener('click', () => showStep(1));
+goals.addEventListener('cancel', event => {
+  event.preventDefault();
+  if (!enviando) showStep(1);
+});
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!business.hidden) {
+  if (enviando || concluido) return;
+  if (!goals.open) {
     showStep(2);
     return;
   }
-  if (enviando || concluido) return;
   const telefone = form.elements.whatsapp.value.replace(/\D/g, '');
   if (!/^\d{10,13}$/.test(telefone) || !form.elements.nome.value.trim()) {
     showStep(1);
@@ -72,7 +82,7 @@ form.addEventListener('submit', async event => {
   dados.origem = 'LP Consultoria gratuita';
   enviando = true;
   enviar.disabled = voltar.disabled = true;
-  aviso.textContent = 'Enviando sua solicitação…';
+  modalStatus.textContent = 'Enviando sua solicitação…';
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -88,10 +98,14 @@ form.addEventListener('submit', async event => {
     concluido = true;
     form.reset();
     business.hidden = business.disabled = true;
-    goals.hidden = selling.disabled = starting.disabled = true;
+    selling.disabled = starting.disabled = true;
+    goals.close();
+    step.textContent = 'Concluído';
+    document.querySelector('#assessoria .home-progress progress').value = 2;
     aviso.textContent = 'Solicitação recebida! A equipe Vylo vai entrar em contato pelo WhatsApp.';
+    aviso.focus();
   } catch {
-    aviso.textContent = 'Não foi possível confirmar o envio. Tente novamente em instantes.';
+    modalStatus.textContent = 'Não foi possível confirmar o envio. Tente novamente em instantes.';
   } finally {
     enviando = false;
     enviar.disabled = voltar.disabled = concluido;
