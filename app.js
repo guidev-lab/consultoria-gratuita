@@ -12,6 +12,12 @@ const voltar = document.querySelector('#voltar');
 const fechar = document.querySelector('#fechar-objetivos');
 const dialogBody = goals.querySelector('.lead-dialog-body');
 const endpoint = 'https://script.google.com/macros/s/AKfycbx0eNTHDfdDY9E5iAmtT6ph4ONPJ8jPdDzxPVmk9VDMvoDYORo20gQVwtKd9v3Qxjtj/exec';
+const landingParams = new URLSearchParams(window.location.search);
+const attribution = Object.fromEntries(
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+    .map(name => [name, landingParams.get(name)?.trim().slice(0, 255)])
+    .filter(([, value]) => value)
+);
 let enviando = false;
 let concluido = false;
 let idEnvio;
@@ -83,6 +89,7 @@ form.addEventListener('submit', async event => {
   idEnvio ??= crypto.randomUUID();
   dados.id_envio = idEnvio;
   dados.origem = 'LP Consultoria gratuita';
+  Object.assign(dados, attribution);
   enviando = true;
   enviar.disabled = voltar.disabled = fechar.disabled = true;
   modalStatus.textContent = 'Enviando sua solicitação…';
