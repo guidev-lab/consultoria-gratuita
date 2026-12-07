@@ -212,11 +212,6 @@ dialog::backdrop{background:#020c26ac}
   .home-premium .home-columns{gap:20px!important}
 }
 
-.marketplace-strip img{object-fit:contain;max-width:min(100%,150px);flex:none}
-@media(max-width:640px){
-  .marketplace-strip > div{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:16px!important;justify-items:center}
-  .marketplace-strip img{height:24px!important}
-}
 
 .home-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 42%}
 
