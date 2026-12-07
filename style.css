@@ -290,3 +290,8 @@ html{scroll-padding-top:calc(var(--site-header-height,132px) + 8px)}
 .lead-dialog-footer .notice:empty{margin:0}
 .lead-dialog::backdrop{background:#061629ba;backdrop-filter:blur(5px)}
 html:has(.lead-dialog[open]){overflow:hidden}
+
+#como-funciona:target{
+  scroll-margin-top:calc(-1 * (var(--site-header-height,132px) + 8px));
+  padding-top:calc(var(--site-header-height,132px) + 20px)!important
+}
