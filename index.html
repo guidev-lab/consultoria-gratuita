@@ -80,8 +80,15 @@
               </fieldset>
               <button type="button" class="button yellow full" id="continuar">Avançar</button>
             </fieldset>
-            <dialog id="objetivos" class="lead-dialog" aria-labelledby="etapa-objetivos">
-              <div class="home-progress"><span id="etapa-objetivos">Etapa 2 de 2</span><progress max="2" value="2" aria-labelledby="etapa-objetivos"></progress></div>
+            <dialog id="objetivos" class="lead-dialog" aria-labelledby="objetivos-titulo">
+              <header class="lead-dialog-header">
+                <div class="lead-dialog-heading">
+                  <h2 id="objetivos-titulo">Consultoria gratuita</h2>
+                  <button type="button" class="lead-dialog-close" id="fechar-objetivos" aria-label="Fechar e voltar à etapa 1">×</button>
+                </div>
+                <div class="home-progress"><span id="etapa-objetivos">Etapa 2 de 2</span><progress max="2" value="2" aria-labelledby="objetivos-titulo"></progress></div>
+              </header>
+              <div class="lead-dialog-body">
               <fieldset id="vende-online" hidden disabled>
                 <legend tabindex="-1">Já vende online</legend>
               <fieldset class="lead-question">
@@ -152,8 +159,11 @@
                 </div>
               </fieldset>
               </fieldset>
+              </div>
+              <footer class="lead-dialog-footer">
               <div class="actions"><button type="button" class="button back" id="voltar">Voltar</button><button type="button" class="button yellow" id="enviar">Enviar</button></div>
               <p class="notice" id="aviso-etapa-2" role="status"></p>
+              </footer>
             </dialog>
             <p class="notice" id="aviso" role="status" tabindex="-1"></p>
           </form>

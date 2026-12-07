@@ -9,6 +9,8 @@ const aviso = document.querySelector('#aviso');
 const modalStatus = document.querySelector('#aviso-etapa-2');
 const enviar = document.querySelector('#enviar');
 const voltar = document.querySelector('#voltar');
+const fechar = document.querySelector('#fechar-objetivos');
+const dialogBody = goals.querySelector('.lead-dialog-body');
 const endpoint = 'https://script.google.com/macros/s/AKfycbx0eNTHDfdDY9E5iAmtT6ph4ONPJ8jPdDzxPVmk9VDMvoDYORo20gQVwtKd9v3Qxjtj/exec';
 let enviando = false;
 let concluido = false;
@@ -29,7 +31,7 @@ function showStep(number) {
   } else {
     aviso.textContent = '';
     goals.showModal();
-    goals.scrollTop = 0;
+    dialogBody.scrollTop = 0;
     activeBranch.querySelector('legend').focus({ preventScroll: true });
   }
 }
@@ -45,6 +47,7 @@ document.querySelector('#continuar').addEventListener('click', () => {
   if (form.reportValidity()) showStep(2);
 });
 voltar.addEventListener('click', () => showStep(1));
+fechar.addEventListener('click', () => showStep(1));
 goals.addEventListener('cancel', event => {
   event.preventDefault();
   if (!enviando) showStep(1);
@@ -81,7 +84,7 @@ form.addEventListener('submit', async event => {
   dados.id_envio = idEnvio;
   dados.origem = 'LP Consultoria gratuita';
   enviando = true;
-  enviar.disabled = voltar.disabled = true;
+  enviar.disabled = voltar.disabled = fechar.disabled = true;
   modalStatus.textContent = 'Enviando sua solicitação…';
   try {
     const response = await fetch(endpoint, {
@@ -108,7 +111,7 @@ form.addEventListener('submit', async event => {
     modalStatus.textContent = 'Não foi possível confirmar o envio. Tente novamente em instantes.';
   } finally {
     enviando = false;
-    enviar.disabled = voltar.disabled = concluido;
+    enviar.disabled = voltar.disabled = fechar.disabled = concluido;
   }
 });
 
