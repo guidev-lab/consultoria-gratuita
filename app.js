@@ -13,6 +13,16 @@ const fechar = document.querySelector('#fechar-objetivos');
 const dialogBody = goals.querySelector('.lead-dialog-body');
 const endpoint = 'https://script.google.com/macros/s/AKfycbx0eNTHDfdDY9E5iAmtT6ph4ONPJ8jPdDzxPVmk9VDMvoDYORo20gQVwtKd9v3Qxjtj/exec';
 const landingParams = new URLSearchParams(window.location.search);
+if (window.location.pathname === '/whatsapp') {
+  const whatsappAttribution = {
+    utm_source: 'whatsapp',
+    utm_medium: 'mensagem',
+    utm_campaign: 'consultoria-gratuita',
+  };
+  for (const [name, value] of Object.entries(whatsappAttribution)) {
+    if (!landingParams.get(name)?.trim()) landingParams.set(name, value);
+  }
+}
 const attribution = Object.fromEntries(
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
     .map(name => [name, landingParams.get(name)?.trim().slice(0, 255)])
