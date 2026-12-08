@@ -20,8 +20,7 @@ const instagramPlacements = new Map([
   ['/feed', 'link-feed'],
 ]);
 const hasExplicitUtm = [...landingParams].some(([name, value]) => name.startsWith('utm_') && value.trim());
-const instagramPath = landingPath || (hasExplicitUtm ? '' : '/bio');
-const instagramContent = instagramPlacements.get(instagramPath);
+const instagramContent = instagramPlacements.get(landingPath);
 let routeAttribution = {};
 if (instagramContent) {
   routeAttribution = {
@@ -29,13 +28,22 @@ if (instagramContent) {
     utm_medium: 'organic-social',
     utm_campaign: 'consultoria-gratuita',
     utm_content: instagramContent,
-    utm_term: instagramPath.slice(1),
+    utm_term: landingPath.slice(1),
   };
 } else if (landingPath === '/whatsapp') {
   routeAttribution = {
     utm_source: 'whatsapp',
     utm_medium: 'mensagem',
     utm_campaign: 'consultoria-gratuita',
+  };
+} else if (!landingPath && !hasExplicitUtm) {
+  const referrerHost = document.referrer ? new URL(document.referrer).hostname : '';
+  const isGitHubReferral = referrerHost === 'github.com' || referrerHost.endsWith('.github.com');
+  routeAttribution = {
+    utm_source: isGitHubReferral ? 'github' : '(direct)',
+    utm_medium: isGitHubReferral ? 'referral' : '(none)',
+    utm_campaign: 'consultoria-gratuita',
+    utm_content: 'link-principal',
   };
 }
 for (const [name, value] of Object.entries(routeAttribution)) {
