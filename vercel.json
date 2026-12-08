@@ -3,6 +3,18 @@
     {
       "source": "/whatsapp",
       "destination": "/index.html"
+    },
+    {
+      "source": "/bio",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/stories",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/feed",
+      "destination": "/index.html"
     }
   ]
 }
