@@ -15,12 +15,17 @@
 <header class="site-header">
     <nav class="home-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 12px 14px 12px 28px; border-radius: 22px; border: 1px solid rgba(255,255,255,.1)">
       <img src="assets/home-vylo.png" alt="VYLO Digital" style="height: 44px; width: auto">
-      <div style="display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 15px; font-weight: 600">
-        <a href="#como-funciona" style="text-decoration: none">Como funciona</a>
-        <a href="#para-quem" style="text-decoration: none">Para quem é</a>
-        <a href="#duvidas" style="text-decoration: none">Dúvidas</a>
+      <button class="header-menu-toggle" type="button" aria-expanded="false" aria-controls="header-menu">
+        <span class="header-menu-icon" aria-hidden="true"></span> Menu
+      </button>
+      <div class="header-menu" id="header-menu">
+        <div class="header-links" style="display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 15px; font-weight: 600">
+          <a href="#como-funciona" style="text-decoration: none">Como funciona</a>
+          <a href="#para-quem" style="text-decoration: none">Para quem é</a>
+          <a href="#duvidas" style="text-decoration: none">Dúvidas</a>
+        </div>
+        <a class="button header-cta" href="#assessoria">Quero minha consultoria <span aria-hidden="true">→</span></a>
       </div>
-      <a class="button header-cta" href="#assessoria">Quero minha consultoria <span aria-hidden="true">→</span></a>
     </nav>
 </header>
 <main>
